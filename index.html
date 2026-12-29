@@ -5,59 +5,152 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DerTwo - Smart Food Assistant</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
       background: #f5f7f2;
       text-align: center;
-      padding: 25px;
+      padding: 20px;
       color: #263b2b;
     }
-    h1 { color: #287747; }
+
+    h1 {
+      color: #287747;
+    }
+
     .card {
       background: white;
-      padding: 25px;
+      padding: 20px;
       border-radius: 16px;
       max-width: 420px;
       margin: 20px auto;
     }
+
     button {
       background: #287747;
       color: white;
       border: none;
       padding: 14px 22px;
-      border-radius: 10px;
-      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
       margin: 10px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      margin: 8px;
+      max-width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
     }
   </style>
 </head>
+
 <body>
-  <h1>DerTwo 🌱</h1>
-  <p>Your smart food assistant</p>
+
+  <h1>DerTwo</h1>
+  <p>Your Smart Food Assistant</p>
+  <p>Save food. Reduce waste. Discover meals.</p>
 
   <div class="card">
     <h2>Use What You Have</h2>
-    <p>Take a photo of your fridge, freezer, or pantry.</p>
-    <input type="file" accept="image/*" capture="environment">
-    <button onclick="alert('Food photo selected!')">
-      Check My Food
-    </button>
+    <p>Choose a photo of your food.</p>
+
+    <input type="file" id="foodPhoto" accept="image/*">
+
+    <div id="photoPreview"></div>
+
+    <button onclick="checkFood()">Check My Food</button>
+    <p id="photoResult"></p>
   </div>
 
   <div class="card">
-    <h2>Expiration Date Tracker 📅</h2>
-    <p>Keep track of food expiration dates.</p>
-    <input type="text" placeholder="Food name">
-    <input type="date">
-    <button onclick="alert('Feature coming soon!')">
-      Save Food
-    </button>
+    <h2>Expiration Date Tracker</h2>
+
+    <input type="text" id="foodName" placeholder="Food name">
+    <br>
+    <input type="date" id="expiryDate">
+    <br>
+
+    <button onclick="saveFood()">Save Food</button>
+
+    <div id="foodList"></div>
   </div>
 
   <div class="card">
-    <h2>Smart Meal Ideas 🍲</h2>
-    <p>Discover meals using ingredients you already have.</p>
+    <h2>Smart Meal Ideas</h2>
+    <p>What ingredients do you have?</p>
+
+    <textarea id="ingredients" placeholder="Eggs, tomatoes, potatoes..."></textarea>
+    <br>
+
+    <button onclick="suggestMeals()">Find Meal Ideas</button>
+
+    <p id="mealResults"></p>
   </div>
+
+  <script>
+    const foodPhoto = document.getElementById("foodPhoto");
+
+    foodPhoto.addEventListener("change", function() {
+      const file = this.files[0];
+
+      if (file) {
+        const imageURL = URL.createObjectURL(file);
+        document.getElementById("photoPreview").innerHTML =
+          '<img src="' + imageURL + '" alt="Food photo">';
+      }
+    });
+
+    function checkFood() {
+      if (!foodPhoto.files[0]) {
+        alert("Please choose a food photo.");
+        return;
+      }
+
+      document.getElementById("photoResult").textContent =
+        "Your photo is selected! AI food recognition is coming soon.";
+    }
+
+    function saveFood() {
+      const name = document.getElementById("foodName").value.trim();
+      const date = document.getElementById("expiryDate").value;
+
+      if (!name || !date) {
+        alert("Please enter the food name and expiration date.");
+        return;
+      }
+
+      const item = document.createElement("p");
+      item.textContent = name + " - Expires: " + date;
+
+      document.getElementById("foodList").appendChild(item);
+
+      document.getElementById("foodName").value = "";
+      document.getElementById("expiryDate").value = "";
+    }
+
+    function suggestMeals() {
+      const ingredients =
+        document.getElementById("ingredients").value.trim();
+
+      if (!ingredients) {
+        alert("Please enter your ingredients.");
+        return;
+      }
+
+      document.getElementById("mealResults").textContent =
+        "Try vegetable soup, stir-fry, or an omelet using: " + ingredients;
+    }
+  </script>
+
 </body>
 </html>
+
