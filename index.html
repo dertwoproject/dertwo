@@ -2,155 +2,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DerTwo - Smart Food Assistant</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7f2;
-      text-align: center;
-      padding: 20px;
-      color: #263b2b;
-    }
-
-    h1 {
-      color: #287747;
-    }
-
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 16px;
-      max-width: 420px;
-      margin: 20px auto;
-    }
-
-    button {
-      background: #287747;
-      color: white;
-      border: none;
-      padding: 14px 22px;
-      border-radius: 8px;
-      cursor: pointer;
-      margin: 10px;
-    }
-
-    input, textarea {
-      padding: 12px;
-      margin: 8px;
-      max-width: 90%;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-
-    img {
-      max-width: 100%;
-      border-radius: 10px;
-      margin-top: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DerTwo - Smart Food Assistant</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f2;
+  text-align: center;
+  padding: 20px;
+  color: #263b2b;
+}
+h1 { color: #287747; }
+section {
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 12px;
+  max-width: 550px;
+  box-shadow: 0 2px 8px #00000012;
+}
+input, button {
+  padding: 12px;
+  margin: 8px;
+  max-width: 90%;
+  border-radius: 7px;
+  border: 1px solid #ccc;
+}
+button {
+  background: #287747;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover { background: #1d5935; }
+#preview {
+  display: none;
+  max-width: 220px;
+  max-height: 220px;
+  margin: 12px auto;
+  border-radius: 10px;
+}
+.food-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.food-card img {
+  width: 130px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.small-text { font-size: 14px; color: #666; }
+</style>
 </head>
-
 <body>
 
-  <h1>DerTwo</h1>
-  <p>Your Smart Food Assistant</p>
-  <p>Save food. Reduce waste. Discover meals.</p>
+<h1>DerTwo</h1>
+<p>Your Smart Food Assistant</p>
+<p>Save food. Reduce waste. Discover meals.</p>
 
-  <div class="card">
-    <h2>Use What You Have</h2>
-    <p>Choose a photo of your food.</p>
+<section>
+<h2>Use What You Have</h2>
+<p>Choose a photo of your food.</p>
+<input type="file" id="foodPhoto" accept="image/*">
+<br>
+<img id="preview" alt="Food photo preview">
+<br>
+</section>
 
-    <input type="file" id="foodPhoto" accept="image/*">
+<section>
+<h2>Expiration Date Tracker</h2>
+<form id="foodForm">
+<input type="text" id="foodName" placeholder="Food name" required>
+<br>
+<label for="expiryDate">Expiration date:</label>
+<br>
+<input type="date" id="expiryDate" required>
+<br>
+<button type="submit">Save Food</button>
+</form>
+<p class="small-text">Your food and photo will be saved on this device.</p>
+</section>
 
-    <div id="photoPreview"></div>
+<section>
+<h2>My Food Inventory</h2>
+<div id="foodList">No food saved yet.</div>
+</section>
 
-    <button onclick="checkFood()">Check My Food</button>
-    <p id="photoResult"></p>
-  </div>
+<section>
+<h2>Smart Meal Ideas</h2>
+<p>What ingredients do you have?</p>
+<input type="text" id="ingredients" placeholder="Eggs, tomatoes, potatoes...">
+<br>
+<button type="button" onclick="findMeals()">Find Meal Ideas</button>
+<p id="mealResult"></p>
+</section>
 
-  <div class="card">
-    <h2>Expiration Date Tracker</h2>
+<script>
+const photoInput = document.getElementById("foodPhoto");
+const preview = document.getElementById("preview");
+let selectedPhoto = "";
 
-    <input type="text" id="foodName" placeholder="Food name">
-    <br>
-    <input type="date" id="expiryDate">
-    <br>
+photoInput.addEventListener("change", function() {
+  const file = this.files[0];
 
-    <button onclick="saveFood()">Save Food</button>
+  if (!file) {
+    selectedPhoto = "";
+    preview.style.display = "none";
+    return;
+  }
 
-    <div id="foodList"></div>
-  </div>
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image.");
+    this.value = "";
+    return;
+  }
 
-  <div class="card">
-    <h2>Smart Meal Ideas</h2>
-    <p>What ingredients do you have?</p>
+  const reader = new FileReader();
 
-    <textarea id="ingredients" placeholder="Eggs, tomatoes, potatoes..."></textarea>
-    <br>
+  reader.onload = function(event) {
+    const image = new Image();
 
-    <button onclick="suggestMeals()">Find Meal Ideas</button>
+    image.onload = function() {
+      const maxSize = 800;
+      const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
 
-    <p id="mealResults"></p>
-  </div>
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
 
-  <script>
-    const foodPhoto = document.getElementById("foodPhoto");
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-    foodPhoto.addEventListener("change", function() {
-      const file = this.files[0];
+      selectedPhoto = canvas.toDataURL("image/jpeg", 0.7);
+      preview.src = selectedPhoto;
+      preview.style.display = "block";
+    };
 
-      if (file) {
-        const imageURL = URL.createObjectURL(file);
-        document.getElementById("photoPreview").innerHTML =
-          '<img src="' + imageURL + '" alt="Food photo">';
-      }
-    });
+    image.src = event.target.result;
+  };
 
-    function checkFood() {
-      if (!foodPhoto.files[0]) {
-        alert("Please choose a food photo.");
-        return;
-      }
+  reader.readAsDataURL(file);
+});
 
-      document.getElementById("photoResult").textContent =
-        "Your photo is selected! AI food recognition is coming soon.";
+function getFoods() {
+  try {
+    return JSON.parse(localStorage.getItem("derTwoFoods")) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+document.getElementById("foodForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("foodName").value.trim();
+  const date = document.getElementById("expiryDate").value;
+
+  if (!name || !date) {
+    alert("Please enter the food name and expiration date.");
+    return;
+  }
+
+  const foods = getFoods();
+
+  foods.push({
+    id: Date.now(),
+    name: name,
+    date: date,
+    photo: selectedPhoto
+  });
+
+  try {
+    localStorage.setItem("derTwoFoods", JSON.stringify(foods));
+    alert("Food saved successfully!");
+
+    this.reset();
+    photoInput.value = "";
+    preview.style.display = "none";
+    preview.src = "";
+    selectedPhoto = "";
+
+    showFoods();
+  } catch (error) {
+    alert("There is not enough storage for this photo. Please choose a smaller photo.");
+  }
+});
+
+function showFoods() {
+  const foods = getFoods();
+  const list = document.getElementById("foodList");
+
+  if (foods.length === 0) {
+    list.innerHTML = "No food saved yet.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  foods.forEach(function(food) {
+    const card = document.createElement("div");
+    card.className = "food-card";
+
+    if (food.photo) {
+      const img = document.createElement("img");
+      img.src = food.photo;
+      img.alt = food.name;
+      card.appendChild(img);
     }
 
-    function saveFood() {
-      const name = document.getElementById("foodName").value.trim();
-      const date = document.getElementById("expiryDate").value;
+    const name = document.createElement("h3");
+    name.textContent = food.name;
+    card.appendChild(name);
 
-      if (!name || !date) {
-        alert("Please enter the food name and expiration date.");
-        return;
-      }
+    const date = document.createElement("p");
+    date.textContent = "Expires: " + food.date;
+    card.appendChild(date);
 
-      const item = document.createElement("p");
-      item.textContent = name + " - Expires: " + date;
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.onclick = function() {
+      const updatedFoods = getFoods().filter(function(item) {
+        return item.id !== food.id;
+      });
 
-      document.getElementById("foodList").appendChild(item);
+      localStorage.setItem("derTwoFoods", JSON.stringify(updatedFoods));
+      showFoods();
+    };
 
-      document.getElementById("foodName").value = "";
-      document.getElementById("expiryDate").value = "";
-    }
+    card.appendChild(deleteButton);
+    list.appendChild(card);
+  });
+}
 
-    function suggestMeals() {
-      const ingredients =
-        document.getElementById("ingredients").value.trim();
+function findMeals() {
+  const ingredients = document.getElementById("ingredients").value.trim();
+  const result = document.getElementById("mealResult");
 
-      if (!ingredients) {
-        alert("Please enter your ingredients.");
-        return;
-      }
+  if (!ingredients) {
+    result.textContent = "Please enter your ingredients first.";
+    return;
+  }
 
-      document.getElementById("mealResults").textContent =
-        "Try vegetable soup, stir-fry, or an omelet using: " + ingredients;
-    }
-  </script>
+  result.textContent = "Meal ideas: Try an omelet, vegetable soup, or a stir-fry using: " + ingredients + ".";
+}
+
+showFoods();
+</script>
 
 </body>
 </html>
-
