@@ -3,433 +3,108 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DerTwo - Smart Food Assistant</title>
 <style>
-:root {
-  --green:#26734d; --dark:#173d2b; --light:#edf6ef;
-  --cream:#fafbf8; --orange:#f4a340; --red:#c94b48;
-  --text:#24352b; --muted:#6c7b70; --border:#e1e9e2;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif;line-height:1.5}
-header{background:linear-gradient(120deg,#174d35,#32845a);color:white;padding:30px 18px}
-.header-inner,main{max-width:1000px;margin:auto}
-header h1{font-size:34px;margin:0}
-header p{margin:5px 0 0;color:#e0f2e6}
-main{padding:22px 16px 50px}
-h2{font-size:21px;margin:0 0 14px;color:var(--dark)}
-h3{margin:0 0 8px}
-section{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 3px 12px #173d2b08}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:15px;text-align:center}
-.stat strong{display:block;font-size:27px;color:var(--green)}
-.stat span{font-size:13px;color:var(--muted)}
-label{display:block;font-weight:bold;font-size:14px;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #ccd9ce;border-radius:9px;font-size:16px;background:white;color:var(--text)}
-input:focus,select:focus{outline:2px solid #8bc5a0;border-color:var(--green)}
-button{border:0;border-radius:9px;padding:11px 15px;font-size:14px;font-weight:bold;cursor:pointer;background:var(--green);color:white}
-button:hover{filter:brightness(.94)}
-button.secondary{background:#e9f2eb;color:var(--dark)}
-button.danger{background:#fff0ef;color:#a8322e}
-button.small{padding:8px 10px;font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-grid .full{grid-column:1/-1}
-.preview{display:none;margin-top:10px;max-width:150px;max-height:130px;object-fit:cover;border-radius:10px}
-.hint,.muted{font-size:13px;color:var(--muted)}
-.food-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
-.food-card{border:1px solid var(--border);border-radius:13px;overflow:hidden;background:white}
-.food-card img{width:100%;height:145px;object-fit:cover;background:var(--light)}
-.food-card .content{padding:13px}
-.food-card h3{font-size:17px;overflow-wrap:anywhere}
-.status{display:inline-block;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:bold;margin:5px 0}
-.fresh{background:#e6f5e9;color:#246b3c}
-.soon{background:#fff1d9;color:#925b0c}
-.expired{background:#fde8e7;color:#a8322e}
-.used{background:#e9edf7;color:#46557d}
-.filters{display:grid;grid-template-columns:1fr 180px;gap:10px}
-.meal{border:1px solid var(--border);padding:13px;border-radius:10px;margin-top:10px}
-.notice{padding:12px;background:#fff7e7;border-radius:9px;color:#79551d;font-size:14px;margin:10px 0}
-.empty{padding:24px;text-align:center;color:var(--muted);background:#f7faf7;border-radius:10px}
-footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-@media(max-width:600px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .form-grid,.filters{grid-template-columns:1fr}
- header h1{font-size:29px}
- section{padding:16px}
-}
+:root{--green:#26734d;--dark:#173d2b;--light:#edf6ef;--cream:#fafbf8;--orange:#f4a340;--red:#c94b48;--text:#24352b;--muted:#6c7b70;--border:#e1e9e2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#174d35,#32845a);color:white;padding:30px 18px}.header-inner,main{max-width:1000px;margin:auto}header h1{font-size:34px;margin:0}header p{margin:5px 0 0;color:#e0f2e6}main{padding:22px 16px 50px}
+h2{font-size:21px;margin:0 0 14px;color:var(--dark)}h3{margin:0 0 8px}section{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 3px 12px #173d2b08}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:15px;text-align:center}.stat strong{display:block;font-size:27px;color:var(--green)}.stat span{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #ccd9ce;border-radius:9px;font-size:16px;background:white;color:var(--text)}
+input:focus,select:focus{outline:2px solid #8bc5a0;border-color:var(--green)}button{border:0;border-radius:9px;padding:11px 15px;font-size:14px;font-weight:bold;cursor:pointer;background:var(--green);color:white}button:hover{filter:brightness(.94)}button.secondary{background:#e9f2eb;color:var(--dark)}button.danger{background:#fff0ef;color:#a8322e}button.small{padding:8px 10px;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.preview{display:none;margin-top:10px;max-width:150px;max-height:130px;object-fit:cover;border-radius:10px}
+.hint,.muted{font-size:13px;color:var(--muted)}.food-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}.food-card{border:1px solid var(--border);border-radius:13px;overflow:hidden;background:white}.food-card img{width:100%;height:145px;object-fit:cover;background:var(--light)}.food-card .content{padding:13px}.food-card h3{font-size:17px;overflow-wrap:anywhere}
+.status{display:inline-block;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:bold;margin:5px 0}.fresh{background:#e6f5e9;color:#246b3c}.soon{background:#fff1d9;color:#925b0c}.expired{background:#fde8e7;color:#a8322e}.unknown{background:#edf0ed;color:#536257}
+.filters{display:grid;grid-template-columns:1fr 180px;gap:10px}.notice{padding:12px;background:#fff7e7;border-radius:9px;color:#79551d;font-size:14px;margin:10px 0}.meal{border:1px solid var(--border);padding:13px;border-radius:10px;margin-top:10px}.empty{padding:24px;text-align:center;color:var(--muted);background:#f7faf7;border-radius:10px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid,.filters{grid-template-columns:1fr}.form-grid .full{grid-column:auto}header h1{font-size:29px}section{padding:16px}}
 </style>
 </head>
 <body>
-<header>
- <div class="header-inner">
-  <h1>🥬 DerTwo</h1>
-  <p>Your Smart Food Assistant</p>
-  <p>Save food. Reduce waste. Discover meals.</p>
- </div>
-</header>
-
+<header><div class="header-inner"><h1>🥬 DerTwo</h1><p>Your Smart Food Assistant</p><p>Save food. Reduce waste. Discover meals.</p></div></header>
 <main>
- <div class="stats">
-  <div class="stat"><strong id="totalCount">0</strong><span>Food items</span></div>
-  <div class="stat"><strong id="freshCount">0</strong><span>Fresh</span></div>
-  <div class="stat"><strong id="soonCount">0</strong><span>Expiring soon</span></div>
-  <div class="stat"><strong id="expiredCount">0</strong><span>Expired</span></div>
- </div>
-
- <section>
-  <h2>📷 Add Food to Your Inventory</h2>
-  <p class="muted">Take or choose a photo, enter the food name and expiration date, and save it.</p>
-  <form id="foodForm">
-   <div class="form-grid">
-    <div class="full">
-     <label for="foodPhoto">Food photo (optional)</label>
-     <input id="foodPhoto" type="file" accept="image/*">
-     <img id="preview" class="preview" alt="Selected food preview">
-    </div>
-    <div>
-     <label for="foodName">Food name</label>
-     <input id="foodName" type="text" placeholder="Example: Green lettuce" required maxlength="70">
-    </div>
-    <div>
-     <label for="foodDate">Expiration date</label>
-     <input id="foodDate" type="date" required>
-    </div>
-   </div>
-   <div class="actions">
-    <button type="submit" id="saveButton">Save Food</button>
-    <button type="button" class="secondary" id="cancelEdit" hidden>Cancel Edit</button>
-   </div>
-   <p class="hint">You enter food details yourself. DerTwo does not automatically identify food in photos.</p>
-  </form>
- </section>
-
- <section>
-  <h2>📊 My Food Inventory</h2>
-  <div class="filters">
-   <input id="searchInput" type="search" placeholder="Search food...">
-   <select id="filterSelect" aria-label="Filter food">
-    <option value="all">All food</option>
-    <option value="fresh">Fresh</option>
-    <option value="soon">Expiring soon</option>
-    <option value="expired">Expired</option>
-   </select>
-  </div>
-  <div id="attention"></div>
-  <div id="foodList" class="food-list"></div>
- </section>
-
- <section>
-  <h2>🍽️ Smart Meal Ideas</h2>
-  <p class="muted">Get simple meal suggestions based on food in your inventory. Food expiring soon is prioritized.</p>
-  <label for="extraIngredients">Other ingredients you have (optional)</label>
-  <input id="extraIngredients" type="text" placeholder="Example: rice, eggs, tomatoes">
-  <div class="actions">
-   <button type="button" id="mealButton">Find Meal Ideas</button>
-  </div>
-  <div id="mealResults"></div>
- </section>
-
- <section>
-  <h2>♻️ Food Used Tracker</h2>
-  <p>Keep track of items you have finished or used.</p>
-  <div class="stat">
-   <strong id="usedCount">0</strong>
-   <span>Items marked as used</span>
-  </div>
-  <p class="hint">This is a personal tracking count, not a measurement of money saved or food waste prevented.</p>
-  <div id="usedList"></div>
- </section>
-
- <section>
-  <h2>🔒 Your Food Data</h2>
-  <p class="muted">Your food names, dates, and photos are saved in this browser on this device. They are not uploaded to a cloud account. Clearing browser data may delete them. This version does not sync between devices.</p>
- </section>
+<div class="stats">
+<div class="stat"><strong id="totalCount">0</strong><span>Food items</span></div>
+<div class="stat"><strong id="freshCount">0</strong><span>Fresh</span></div>
+<div class="stat"><strong id="soonCount">0</strong><span>Expiring soon</span></div>
+<div class="stat"><strong id="expiredCount">0</strong><span>Expired</span></div>
+</div>
+<section>
+<h2>📷 Add Food to Your Inventory</h2><p class="muted">Choose a photo, enter the food name and expiration date, and save it.</p>
+<form id="foodForm">
+<div class="form-grid">
+<div class="full"><label for="foodPhoto">Food photo (optional)</label><input id="foodPhoto" type="file" accept="image/*"><img id="preview" class="preview" alt="Selected food preview"></div>
+<div><label for="foodName">Food name</label><input id="foodName" type="text" placeholder="Example: Green lettuce" required maxlength="70"></div>
+<div><label for="foodDate">Expiration date</label><input id="foodDate" type="date" required></div>
+</div>
+<div class="actions"><button type="submit" id="saveButton">Save Food</button><button type="button" class="secondary" id="cancelEdit" hidden>Cancel Edit</button></div>
+<p class="hint">Food details are entered manually. DerTwo does not automatically identify food in photos.</p>
+</form>
+</section>
+<section>
+<h2>📊 My Food Inventory</h2>
+<div class="filters"><input id="searchInput" type="search" placeholder="Search food..."><select id="filterSelect" aria-label="Filter food"><option value="all">All food</option><option value="fresh">Fresh</option><option value="soon">Expiring soon</option><option value="expired">Expired</option></select></div>
+<div id="attention"></div><div id="foodList" class="food-list"></div>
+</section>
+<section>
+<h2>🍽️ Smart Meal Ideas</h2><p class="muted">Get simple meal suggestions based on food in your inventory. Food expiring soon is prioritized.</p>
+<label for="extraIngredients">Other ingredients you have (optional)</label><input id="extraIngredients" type="text" placeholder="Example: rice, eggs, tomatoes">
+<div class="actions"><button type="button" id="mealButton">Find Meal Ideas</button></div><div id="mealResults"></div>
+</section>
+<section>
+<h2>♻️ Food Used Tracker</h2><p>Keep track of items you have finished or used.</p>
+<div class="stat"><strong id="usedCount">0</strong><span>Items marked as used</span></div>
+<p class="hint">This is a personal tracking count, not a measurement of money saved or food waste prevented.</p><div id="usedList"></div>
+</section>
+<section><h2>🔒 Your Food Data</h2><p class="muted">Your food names, dates, and photos are saved in this browser on this device. They are not uploaded to a cloud account. Clearing browser data may delete them. This version does not sync between devices.</p></section>
 </main>
-
 <footer>DerTwo · Save food. Reduce waste. Make every ingredient count.</footer>
-
 <script>
-const STORAGE_KEY = "derTwoFoods";
-const USED_KEY = "derTwoUsed";
-let foods = loadFoods();
-let usedItems = loadUsed();
-let editingId = null;
-let selectedPhoto = null;
-
-const $ = id => document.getElementById(id);
-
-function loadFoods(){
- try {
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  return Array.isArray(data) ? data : [];
- } catch(e) { return []; }
-}
-function loadUsed(){
- try {
-  const data = JSON.parse(localStorage.getItem(USED_KEY) || "[]");
-  return Array.isArray(data) ? data : [];
- } catch(e) { return []; }
-}
-function saveFoods(){
- try {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(foods));
-  return true;
- } catch(e) {
-  alert("Your browser storage is full. Try using a smaller photo or remove an old food photo, then try again.");
-  return false;
- }
-}
-function saveUsed(){
- try {
-  localStorage.setItem(USED_KEY, JSON.stringify(usedItems));
-  return true;
- } catch(e) {
-  alert("Could not save your used-food history. Your browser storage may be full.");
-  return false;
- }
-}
-function todayString(){
- const d = new Date();
- return new Date(d.getFullYear(),d.getMonth(),d.getDate());
-}
-function dateOnly(value){
- const parts = String(value || "").split("-").map(Number);
- if(parts.length !== 3 || parts.some(n => !n)) return null;
- return new Date(parts[0],parts[1]-1,parts[2]);
-}
-function daysUntil(value){
- const date = dateOnly(value);
- if(!date) return null;
- return Math.round((date-todayString())/86400000);
-}
-function statusOf(food){
- const days = daysUntil(food.date);
- if(days === null) return "unknown";
- if(days < 0) return "expired";
- if(days <= 3) return "soon";
- return "fresh";
-}
-function statusText(food){
- const status = statusOf(food);
- if(status === "expired") return "Expired";
- if(status === "soon"){
-  const days = daysUntil(food.date);
-  return days === 0 ? "Expires today" : days === 1 ? "Expires tomorrow" : "Expires in " + days + " days";
- }
- if(status === "fresh") return "Fresh";
- return "Date unavailable";
-}
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function formatDate(value){
- const d = dateOnly(value);
- return d ? d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "No date";
-}
-function makeId(){
- return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
-}
-function compressImage(file){
- return new Promise((resolve,reject)=>{
-  if(!file.type.startsWith("image/")){
-   reject(new Error("Please choose an image file."));
-   return;
-  }
-  const reader = new FileReader();
-  reader.onerror = () => reject(new Error("Could not read this photo."));
-  reader.onload = () => {
-   const img = new Image();
-   img.onerror = () => reject(new Error("Could not open this photo."));
-   img.onload = () => {
-    const max = 850;
-    const scale = Math.min(1,max/Math.max(img.width,img.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.width*scale);
-    canvas.height = Math.round(img.height*scale);
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",0.68));
-   };
-   img.src = reader.result;
-  };
-  reader.readAsDataURL(file);
- });
-}
-$("foodPhoto").addEventListener("change",async event=>{
- const file = event.target.files[0];
- if(!file) return;
- try{
-  selectedPhoto = await compressImage(file);
-  $("preview").src = selectedPhoto;
-  $("preview").style.display = "block";
- }catch(error){
-  alert(error.message);
-  event.target.value = "";
- }
-});
-$("foodForm").addEventListener("submit",event=>{
- event.preventDefault();
- const name = $("foodName").value.trim();
- const date = $("foodDate").value;
- if(!name || !date){
-  alert("Please enter a food name and expiration date.");
-  return;
- }
- const previous = editingId ? foods.find(f=>String(f.id)===String(editingId)) : null;
- const item = {
-  id: previous ? previous.id : makeId(),
-  name,
-  date,
-  photo: selectedPhoto || (previous ? previous.photo || "" : "")
- };
- const oldFoods = [...foods];
- if(previous){
-  foods = foods.map(f=>String(f.id)===String(editingId) ? item : f);
- } else {
-  foods.push(item);
- }
- if(!saveFoods()){
-  foods = oldFoods;
-  return;
- }
- resetForm();
- render();
-});
-function resetForm(){
- editingId = null;
- selectedPhoto = null;
- $("foodForm").reset();
- $("preview").src = "";
- $("preview").style.display = "none";
- $("saveButton").textContent = "Save Food";
- $("cancelEdit").hidden = true;
-}
+const STORAGE_KEY="derTwoFoods",USED_KEY="derTwoUsed";
+let foods=loadFoods(),usedItems=loadUsed(),editingId=null,selectedPhoto=null;
+const $=id=>document.getElementById(id);
+function loadFoods(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(d)?d:[]}catch(e){return []}}
+function loadUsed(){try{const d=JSON.parse(localStorage.getItem(USED_KEY)||"[]");return Array.isArray(d)?d:[] }catch(e){return []}}
+function saveFoods(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(foods));return true}catch(e){alert("Browser storage is full. Try a smaller photo or remove an old photo.");return false}}
+function saveUsed(){try{localStorage.setItem(USED_KEY,JSON.stringify(usedItems));return true}catch(e){alert("Could not save used-food history. Browser storage may be full.");return false}}
+function todayString(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function dateOnly(v){const p=String(v||"").split("-").map(Number);if(p.length!==3||p.some(n=>!n))return null;return new Date(p[0],p[1]-1,p[2])}
+function daysUntil(v){const d=dateOnly(v);if(!d)return null;return Math.round((d-todayString())/86400000)}
+function statusOf(f){const n=daysUntil(f.date);if(n===null)return "unknown";if(n<0)return "expired";if(n<=3)return "soon";return "fresh"}
+function statusText(f){const s=statusOf(f);if(s==="expired")return "Expired";if(s==="soon"){const n=daysUntil(f.date);return n===0?"Expires today":n===1?"Expires tomorrow":"Expires in "+n+" days"}if(s==="fresh")return "Fresh";return "Date unavailable"}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function formatDate(v){const d=dateOnly(v);return d?d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"No date"}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function compressImage(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith("image/")){reject(new Error("Please choose an image file."));return}const reader=new FileReader();reader.onerror=()=>reject(new Error("Could not read this photo."));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("Could not open this photo."));img.onload=()=>{const max=850,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.68))};img.src=reader.result};reader.readAsDataURL(file)})}
+$("foodPhoto").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{selectedPhoto=await compressImage(file);$("preview").src=selectedPhoto;$("preview").style.display="block"}catch(err){alert(err.message);e.target.value=""}});
+$("foodForm").addEventListener("submit",e=>{e.preventDefault();const name=$("foodName").value.trim(),date=$("foodDate").value;if(!name||!date){alert("Please enter a food name and expiration date.");return}const old=foods,previous=editingId?foods.find(f=>String(f.id)===String(editingId)):null,item={id:previous?previous.id:makeId(),name,date,photo:selectedPhoto||(previous?previous.photo||"":"")};foods=previous?foods.map(f=>String(f.id)===String(editingId)?item:f):[...foods,item];if(!saveFoods()){foods=old;return}resetForm();render()});
+function resetForm(){editingId=null;selectedPhoto=null;$("foodForm").reset();$("preview").src="";$("preview").style.display="none";$("saveButton").textContent="Save Food";$("cancelEdit").hidden=true}
 $("cancelEdit").addEventListener("click",resetForm);
-function editFood(id){
- const food = foods.find(f=>String(f.id)===String(id));
- if(!food) return;
- editingId = id;
- selectedPhoto = null;
- $("foodName").value = food.name || "";
- $("foodDate").value = food.date || "";
- $("foodPhoto").value = "";
- $("preview").src = food.photo || "";
- $("preview").style.display = food.photo ? "block" : "none";
- $("saveButton").textContent = "Update Food";
- $("cancelEdit").hidden = false;
- $("foodForm").scrollIntoView({behavior:"smooth"});
-}
-function deleteFood(id){
- const food = foods.find(f=>String(f.id)===String(id));
- if(!food || !confirm("Delete " + food.name + " from your inventory?")) return;
- const oldFoods = foods;
- foods = foods.filter(f=>String(f.id)!==String(id));
- if(!saveFoods()){foods=oldFoods;return;}
- if(String(editingId)===String(id)) resetForm();
- render();
-}
-function markUsed(id){
- const food = foods.find(f=>String(f.id)===String(id));
- if(!food || !confirm("Mark " + food.name + " as used?")) return;
- const oldFoods = foods;
- const oldUsed = usedItems;
- foods = foods.filter(f=>String(f.id)!==String(id));
- usedItems = [{id:makeId(),name:food.name,date:new Date().toISOString()} , ...usedItems];
- if(!saveFoods()){foods=oldFoods;usedItems=oldUsed;return;}
- if(!saveUsed()){
-  foods=oldFoods;usedItems=oldUsed;saveFoods();return;
- }
- render();
-}
-function render(){
- const counts = {fresh:0,soon:0,expired:0};
- foods.forEach(f=>{
-  const s=statusOf(f);
-  if(counts[s] !== undefined) counts[s]++;
- });
- $("totalCount").textContent = foods.length;
- $("freshCount").textContent = counts.fresh;
- $("soonCount").textContent = counts.soon;
- $("expiredCount").textContent = counts.expired;
- $("usedCount").textContent = usedItems.length;
-
- const attention = foods.filter(f=>["soon","expired"].includes(statusOf(f)))
-  .sort((a,b)=>(daysUntil(a.date)??9999)-(daysUntil(b.date)??9999));
- $("attention").innerHTML = attention.length
-  ? '<div class="notice"><strong>Food to check:</strong> ' + attention.map(f=>escapeHTML(f.name)+" ("+escapeHTML(statusText(f))+")").join(" · ") + '</div>'
-  : "";
-
- const search = $("searchInput").value.trim().toLowerCase();
- const filter = $("filterSelect").value;
- const shown = foods.filter(f=>{
-  const matchesName=(f.name||"").toLowerCase().includes(search);
-  const matchesFilter=filter==="all" || statusOf(f)===filter;
-  return matchesName && matchesFilter;
- }).sort((a,b)=>(daysUntil(a.date)??9999)-(daysUntil(b.date)??9999));
-
- if(!shown.length){
-  $("foodList").innerHTML='<div class="empty" style="grid-column:1/-1">'+
-   (foods.length ? "No food matches your search or filter." : "Your inventory is empty. Add your first food above!")+'</div>';
- }else{
-  $("foodList").innerHTML=shown.map(f=>{
-   const s=statusOf(f);
-   const photo=f.photo ? '<img src="'+f.photo+'" alt="'+escapeHTML(f.name)+'">' : '<div style="height:145px;display:grid;place-items:center;background:#edf6ef;font-size:42px">🥗</div>';
-   return '<article class="food-card">'+photo+
-    '<div class="content"><h3>'+escapeHTML(f.name)+'</h3>'+
-    '<span class="status '+(s==="unknown"?"fresh":s)+'">'+escapeHTML(statusText(f))+'</span>'+
-    '<p class="muted">Expires: '+escapeHTML(formatDate(f.date))+'</p>'+
-    '<div class="actions">'+
-    '<button class="small secondary" onclick="editFood('+JSON.stringify(f.id)+')">Edit</button>'+
-    '<button class="small" onclick="markUsed('+JSON.stringify(f.id)+')">Mark Used</button>'+
-    '<button class="small danger" onclick="deleteFood('+JSON.stringify(f.id)+')">Delete</button>'+
-    '</div></div></article>';
-  }).join("");
- }
- $("usedList").innerHTML = usedItems.length
-  ? '<hr><h3>Recently used</h3>'+usedItems.slice(0,8).map(u=>
-    '<p class="muted">✓ '+escapeHTML(u.name)+' · '+escapeHTML(new Date(u.date).toLocaleDateString())+'</p>'
-   ).join("")
-  : '<p class="muted">No items marked as used yet.</p>';
-}
-$("searchInput").addEventListener("input",render);
-$("filterSelect").addEventListener("change",render);
-
-function mealIdeas(){
- const inventory = foods.filter(f=>statusOf(f)!=="expired")
-  .sort((a,b)=>(daysUntil(a.date)??9999)-(daysUntil(b.date)??9999));
- const extra = $("extraIngredients").value.split(",").map(x=>x.trim()).filter(Boolean);
- const names = [...new Set([...inventory.map(f=>f.name),...extra])];
- const results = $("mealResults");
- if(!names.length){
-  results.innerHTML='<div class="empty">Add food to your inventory or enter ingredients to get meal ideas.</div>';
-  return;
- }
- const lower = names.join(" ").toLowerCase();
- const ideas = [];
- const add = (title,description,ingredients)=>ideas.push({title,description,ingredients});
- if(/egg/.test(lower)) add("Vegetable egg scramble","Cook eggs with chopped vegetables and seasonings.","Eggs, vegetables, oil, salt and pepper");
- if(/rice/.test(lower)) add("Easy vegetable rice","Cook rice with vegetables and your favorite spices.","Rice, vegetables, oil and spices");
- if(/potato/.test(lower)) add("Simple potato skillet","Cook diced potatoes until tender and lightly browned.","Potatoes, oil, salt and spices");
- if(/tomato/.test(lower)) add("Tomato vegetable stew","Simmer tomatoes with vegetables and seasonings.","Tomatoes, vegetables, onion and spices");
- if(/lettuce/.test(lower)) add("Fresh green salad","Mix lettuce with available vegetables and a simple dressing.","Lettuce, vegetables, lemon or dressing");
- if(/chicken/.test(lower)) add("Simple chicken and vegetables","Cook chicken thoroughly and serve with cooked vegetables.","Chicken, vegetables and seasonings");
- if(/beans/.test(lower)) add("Quick bean bowl","Warm beans with tomatoes or vegetables and spices.","Beans, vegetables and spices");
- if(/bread/.test(lower)) add("Easy vegetable toast","Toast bread and top with cooked vegetables or eggs.","Bread, vegetables or eggs");
- if(!ideas.length) add("Simple mixed-ingredient meal","Combine suitable ingredients, cook them safely, and season to taste.",names.slice(0,5).join(", "));
- const priority = inventory.filter(f=>statusOf(f)==="soon").map(f=>f.name);
- results.innerHTML=(priority.length
-  ? '<div class="notice"><strong>Use soon:</strong> '+priority.map(escapeHTML).join(", ")+'</div>'
-  : '')+
-  '<p class="muted">Suggestions based on your ingredient names. Check that ingredients are fresh and safe before cooking.</p>'+
-  ideas.slice(0,5).map(i=>'<div class="meal"><h3>🍴 '+escapeHTML(i.title)+'</h3><p>'+escapeHTML(i.description)+'</p><p class="muted"><strong>Ingredients:</strong> '+escapeHTML(i.ingredients)+'</p></div>').join("");
-}
+function editFood(id){const f=foods.find(x=>String(x.id)===String(id));if(!f)return;editingId=id;selectedPhoto=null;$("foodName").value=f.name||"";$("foodDate").value=f.date||"";$("foodPhoto").value="";$("preview").src=f.photo||"";$("preview").style.display=f.photo?"block":"none";$("saveButton").textContent="Update Food";$("cancelEdit").hidden=false;$("foodForm").scrollIntoView({behavior:"smooth"})}
+function deleteFood(id){const f=foods.find(x=>String(x.id)===String(id));if(!f||!confirm("Delete "+f.name+" from your inventory?"))return;const old=foods;foods=foods.filter(x=>String(x.id)!==String(id));if(!saveFoods()){foods=old;return}if(String(editingId)===String(id))resetForm();render()}
+function markUsed(id){const f=foods.find(x=>String(x.id)===String(id));if(!f||!confirm("Mark "+f.name+" as used?"))return;const oldFoods=foods,oldUsed=usedItems;foods=foods.filter(x=>String(x.id)!==String(id));usedItems=[{id:makeId(),name:f.name,date:new Date().toISOString()},...usedItems];if(!saveFoods()){foods=oldFoods;usedItems=oldUsed;return}if(!saveUsed()){foods=oldFoods;usedItems=oldUsed;saveFoods();return}render()}
+function render(){const counts={fresh:0,soon:0,expired:0};foods.forEach(f=>{const s=statusOf(f);if(counts[s]!==undefined)counts[s]++});$("totalCount").textContent=foods.length;$("freshCount").textContent=counts.fresh;$("soonCount").textContent=counts.soon;$("expiredCount").textContent=counts.expired;$("usedCount").textContent=usedItems.length;
+const attention=foods.filter(f=>["soon","expired"].includes(statusOf(f))).sort((a,b)=>(daysUntil(a.date)??9999)-(daysUntil(b.date)??9999));$("attention").innerHTML=attention.length?'<div class="notice"><strong>Food to check:</strong> '+attention.map(f=>escapeHTML(f.name)+" ("+escapeHTML(statusText(f))+")").join(" · ")+"</div>":"";
+const search=$("searchInput").value.trim().toLowerCase(),filter=$("filterSelect").value,shown=foods.filter(f=>(f.name||"").toLowerCase().includes(search)&&(filter==="all"||statusOf(f)===filter)).sort((a,b)=>(daysUntil(a.date)??9999)-(daysUntil(b.date)??9999));
+if(!shown.length){$("foodList").innerHTML='<div class="empty" style="grid-column:1/-1">'+(foods.length?"No food matches your search or filter.":"Your inventory is empty. Add your first food above!")+"</div>"}else{$("foodList").innerHTML=shown.map(f=>{const s=statusOf(f),photo=f.photo?'<img src="'+f.photo+'" alt="'+escapeHTML(f.name)+'">':'<div style="height:145px;display:grid;place-items:center;background:#edf6ef;font-size:42px">🥗</div>';return '<article class="food-card">'+photo+'<div class="content"><h3>'+escapeHTML(f.name)+'</h3><span class="status '+s+'">'+escapeHTML(statusText(f))+'</span><p class="muted">Expires: '+escapeHTML(formatDate(f.date))+'</p><div class="actions"><button type="button" class="small secondary" data-action="edit" data-id="'+escapeHTML(f.id)+'">Edit</button><button type="button" class="small" data-action="used" data-id="'+escapeHTML(f.id)+'">Mark Used</button><button type="button" class="small danger" data-action="delete" data-id="'+escapeHTML(f.id)+'">Delete</button></div></div></article>'}).join("")}
+$("usedList").innerHTML=usedItems.length?"<hr><h3>Recently used</h3>"+usedItems.slice(0,8).map(u=>'<p class="muted">✓ '+escapeHTML(u.name)+" · "+escapeHTML(new Date(u.date).toLocaleDateString())+"</p>").join(""):'<p class="muted">No items marked as used yet.</p>'}
+$("foodList").addEventListener("click",e=>{const button=e.target.closest("button[data-action]");if(!button)return;const id=button.dataset.id;if(button.dataset.action==="edit")editFood(id);else if(button.dataset.action==="used")markUsed(id);else if(button.dataset.action==="delete")deleteFood(id)});
+$("searchInput").addEventListener("input",render);$("filterSelect").addEventListener("change",render);
+function mealIdeas(){const inventory=foods.filter(f=>statusOf(f)!=="expired").sort((a,b)=>(daysUntil(a.date)??9999)-(daysUntil(b.date)??9999)),extra=$("extraIngredients").value.split(",").map(x=>x.trim()).filter(Boolean),names=[...new Set([...inventory.map(f=>f.name),...extra])],results=$("mealResults");if(!names.length){results.innerHTML='<div class="empty">Add food to your inventory or enter ingredients to get meal ideas.</div>';return}
+const lower=names.join(" ").toLowerCase(),ideas=[];const add=(title,description,ingredients)=>ideas.push({title,description,ingredients});
+if(/egg/.test(lower))add("Vegetable egg scramble","Cook eggs with chopped vegetables and seasonings.","Eggs, vegetables, oil, salt and pepper");
+if(/rice/.test(lower))add("Easy vegetable rice","Cook rice with vegetables and your favorite spices.","Rice, vegetables, oil and spices");
+if(/potato/.test(lower))add("Simple potato skillet","Cook diced potatoes until tender and lightly browned.","Potatoes, oil, salt and spices");
+if(/tomato/.test(lower))add("Tomato vegetable stew","Simmer tomatoes with vegetables and seasonings.","Tomatoes, vegetables, onion and spices");
+if(/lettuce/.test(lower))add("Fresh green salad","Mix lettuce with available vegetables and a simple dressing.","Lettuce, vegetables, lemon or dressing");
+if(/chicken/.test(lower))add("Chicken and vegetables","Cook chicken thoroughly and serve with cooked vegetables.","Chicken, vegetables and seasonings");
+if(/beans/.test(lower))add("Quick bean bowl","Warm beans with tomatoes or vegetables and spices.","Beans, vegetables and spices");
+if(/bread/.test(lower))add("Easy vegetable toast","Toast bread and top with cooked vegetables or eggs.","Bread, vegetables or eggs");
+if(!ideas.length)add("Simple mixed-ingredient meal","Combine suitable ingredients, cook them safely, and season to taste.",names.slice(0,5).join(", "));
+const priority=inventory.filter(f=>statusOf(f)==="soon").map(f=>f.name);
+results.innerHTML=(priority.length?'<div class="notice"><strong>Use soon:</strong> '+priority.map(escapeHTML).join(", ")+"</div>":"")+'<p class="muted">Suggestions based on ingredient names. Check that ingredients are fresh and safe before cooking.</p>'+ideas.slice(0,5).map(i=>'<div class="meal"><h3>🍴 '+escapeHTML(i.title)+'</h3><p>'+escapeHTML(i.description)+'</p><p class="muted"><strong>Ingredients:</strong> '+escapeHTML(i.ingredients)+'</p></div>').join("")}
 $("mealButton").addEventListener("click",mealIdeas);
-
 render();
 </script>
 </body>
